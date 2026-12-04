@@ -23,6 +23,39 @@ public class Instalacion {
         this.disponibilidad = disponibilidad;
         numeroInstalaciones++;
     }
+    //GETTERS
+    public String getNombre(){
+        return nombre;
+    }
+    
+    public Tipo getTipo(){
+        return tipo;
+    }
+    
+    public double getPrecio(){
+        return precio;
+    }
+    
+    
+    public boolean getDisponibilidad(){
+        return disponibilidad;
+    }
+    
+    //SETTERS
+    public void setNombre(String nombre){
+        this.nombre = nombre;
+    }
+    
+    public void setDisponibilidad(boolean disponibilidad){
+        this.disponibilidad = disponibilidad;
+    }
+    public void setPrecio(double precio2){
+        if (precio2 < 0 ){
+            precio = precio;
+        } else{
+            precio = precio2;
+        }
+    }
 
     public void mostrarInformacion() {
         System.out.println("");
