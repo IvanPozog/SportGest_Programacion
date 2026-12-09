@@ -6,7 +6,7 @@ public class Instalacion {
 //ATRIBUTOS
     private String nombre;
 
-    private enum Tipo {
+    public enum Tipo {
         PADEL,
         TENIS,
         FUTBOL
@@ -16,12 +16,19 @@ public class Instalacion {
     private boolean disponibilidad;
     private static int numeroInstalaciones;
 
+    //CONSTRUCTORES
     public Instalacion(String nombre, Tipo tipo, double precio, boolean disponibilidad) {
         this.nombre = nombre;
         this.tipo = tipo;
         this.precio = precio;
         this.disponibilidad = disponibilidad;
         numeroInstalaciones++;
+    }
+    public Instalacion(String nombre, Tipo tipo, double precio){
+        this(nombre, tipo, precio, true);
+    }
+    public Instalacion(Instalacion otra){
+        this(otra.nombre, otra.tipo, otra.precio, otra.disponibilidad);
     }
     //GETTERS
     public String getNombre(){
@@ -50,9 +57,7 @@ public class Instalacion {
         this.disponibilidad = disponibilidad;
     }
     public void setPrecio(double precio2){
-        if (precio2 < 0 ){
-            precio = precio;
-        } else{
+        if (precio2 > 0 ){
             precio = precio2;
         }
     }
